@@ -9,7 +9,7 @@ import js from '@eslint/js';
 const browser = Object.fromEntries([
   'document', 'window', 'navigator', 'location', 'indexedDB', 'caches', 'crypto', 'structuredClone', 'console',
   'setTimeout', 'clearTimeout', 'queueMicrotask', 'fetch', 'FormData', 'Blob', 'URL', 'TextEncoder', 'Event',
-  'DataView', 'Uint8Array', 'Uint32Array', 'confirm', 'alert', 'Response', 'SVGElement', 'getComputedStyle',
+  'DataView', 'Uint8Array', 'Uint32Array', 'btoa', 'history', 'confirm', 'alert', 'Response', 'SVGElement', 'getComputedStyle',
 ].map((n) => [n, 'readonly']));
 const node = Object.fromEntries([
   'process', 'Buffer', 'console', 'URL', 'setTimeout', 'clearTimeout', 'queueMicrotask', 'structuredClone',
@@ -30,7 +30,7 @@ const rules = {
 };
 
 export default [
-  { ignores: ['node_modules/**', 'playwright-report/**', 'test-results/**'] },
+  { ignores: ['node_modules/**', 'playwright-report/**', 'test-results/**', 'www/**', 'android/**'] },
   js.configs.recommended,
   { files: ['js/**/*.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: browser }, rules },
   { files: ['sw.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: serviceWorker }, rules },
