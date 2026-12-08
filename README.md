@@ -1,19 +1,23 @@
-https://cianne-spending-tracker-app101.vercel.app/#/
-> **AI disclosure:** Written with Claude (Anthropic). Carl Ianne directed the design
-> made the decisions, and tested the result. See [/docs](/docs)
-> for how it was built and what has and has not been tested.
-# Carl Ianne's Spending Tracker
+# Pitalaan
+
+*Pitaka* (wallet) + *Talaan* (record). Your pocket ledger.
 
 A student allowance and spending tracker. It runs **100% in the browser**: no server, no account.
 Your data is saved on your own device using **IndexedDB**, and the app works **offline** as a **PWA** (installable).
 
 ## Features
 - Record money received (allowance) and money spent
-- Money left (carries over between months), budget limit warnings, per-category limits
-- Spending by category and by week, compare two months, projected balance, savings goal
-- Dark mode (default, forest green) and light mode (Google-style colors)
+- **Summaries for the Day, Week, Month or Year** (Home, Records and Reports all follow one picker; a quick "At a glance" table sits in Reports)
+- **Daily budget**: set what you can spend per day and Pitalaan works out the week, month and year (live as you type). Per-category limits are daily too
+- **Recurring bills & subscriptions**: weekly / monthly / yearly, cost per month and per year, "due soon" and "overdue" alerts, and a **Paid** button that logs the payment as a record and moves the due date forward
+- **Custom categories** (spending or received) with your own colors
+- Money left (carries over between periods), budget warnings, spending by category, trend bars, compare two months, projected balance, savings goal
+- Cash theme: emerald + gold with frosted-glass cards and glowing numbers, in dark (default) and light mode
 - Backup/restore with **JSON** (import + export). **CSV** and **Excel (.xlsx)** are export-only
 - Install button (Chrome, Edge, Android; on iPhone use Share, then Add to Home Screen)
+
+## Upgrading from "Spending Tracker"
+Your data is kept: the database name and backup file tag are unchanged on purpose. Old monthly budgets are converted to a daily budget automatically (monthly x 12 / 365), and old backups still import.
 
 ## How the program works
 ![Flowchart](docs/flowchart.png)
@@ -41,11 +45,16 @@ js/
   router.js           which screen to show from the URL (#/budget)
   handlers.js         builds the click/change/submit lookup tables (Maps)
   globalActions.js    actions that work on every screen (+ button, theme, install, month arrows)
-  views/              ONE FILE PER SCREEN (dashboard, transactions, budget, reports, data)
+  platform.js         browser or Android app? (and access to native plugins)
+  nativeApp.js        Android-only tweaks (Back button)
+  views/              ONE FILE PER SCREEN (dashboard, transactions, bills, budget, reports, data)
   ui/                 small helpers: dom, icons, toast, theme, install, txRow, txDialog
 tests/run.mjs         fast tests of the logic, security rules and colors:  npm test
 e2e/                  real-browser tests (Playwright) + dev server:  npm run test:e2e
 eslint.config.js      lint rules (code spell-checker):  npm run lint
+capacitor.config.json settings for the Android app (Capacitor)
+scripts/build-web.mjs copies the website into www/ for the Android app
+native/android-res/   Android app icons
 .github/workflows/    CI: runs lint + tests + browser tests on every push
 ```
 
@@ -99,7 +108,7 @@ After the first `npm install`, commit the generated `package-lock.json` and chan
    ```
    git init
    git add .
-   git commit -m "Spending Tracker"
+   git commit -m "Pitalaan"
    git branch -M main
    git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
    git push -u origin main
@@ -110,6 +119,12 @@ After the first `npm install`, commit the generated `package-lock.json` and chan
    Settings → Branches → add a rule for `main` that requires the **CI** check to pass.
    (`vercel.json` tells Vercel to skip `npm install`, because the site is plain static files.)
 6. Open the Vercel URL and use the **Install app** button.
+
+## Android app (APK)
+The website can also be built as an Android app with Capacitor. **Easiest way:** push to GitHub, open the
+Actions tab, run **Build Android APK**, and download the APK. No Android Studio needed.
+Full steps, what changes inside the app, limits, and troubleshooting: [docs/ANDROID.md](docs/ANDROID.md).
+Commands: `npm run build:web`, `npm run android:add`, `npm run android:sync`, `npm run android:open`.
 
 ## Notes
 - Data lives in each browser separately. Use **Export backup** to move data between devices.
