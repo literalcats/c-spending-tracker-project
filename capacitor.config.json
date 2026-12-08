@@ -1,9 +1,0 @@
-{
-  "appId": "ph.carlianne.spendingtracker",
-  "appName": "Pitalaan",
-  "webDir": "www",
-  "android": {
-    "allowMixedContent": false,
-    "adjustMarginsForEdgeToEdge": "force"
-  }
-}
